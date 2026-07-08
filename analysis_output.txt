@@ -1,0 +1,121 @@
+======================================================================
+PART C - DATA ANALYSIS MINI PROJECT (Titanic Dataset)
+======================================================================
+
+--- 1. Dataset Loaded ---
+Shape (rows, columns): (891, 15)
+
+Column names:
+ ['survived', 'pclass', 'sex', 'age', 'sibsp', 'parch', 'fare', 'embarked', 'class', 'who', 'adult_male', 'deck', 'embark_town', 'alive', 'alone']
+
+First 5 rows:
+    survived  pclass     sex   age  ...  deck  embark_town  alive  alone
+0         0       3    male  22.0  ...   NaN  Southampton     no  False
+1         1       1  female  38.0  ...     C    Cherbourg    yes  False
+2         1       3  female  26.0  ...   NaN  Southampton    yes   True
+3         1       1  female  35.0  ...     C  Southampton    yes  False
+4         0       3    male  35.0  ...   NaN  Southampton     no   True
+
+[5 rows x 15 columns]
+
+Data types:
+ survived         int64
+pclass           int64
+sex                str
+age            float64
+sibsp            int64
+parch            int64
+fare           float64
+embarked           str
+class              str
+who                str
+adult_male        bool
+deck               str
+embark_town        str
+alive              str
+alone             bool
+dtype: object
+
+--- 2. Missing Values (before cleaning) ---
+age            177
+embarked         2
+deck           688
+embark_town      2
+dtype: int64
+
+--- 3. Data Cleaning ---
+'deck' column is 77.2% missing -> dropping column
+'age' missing values filled with median age = 28.0
+'embarked' missing values filled with mode = 'S'
+Fully duplicated rows found: 116 (kept -- dataset has no passenger ID, so these are almost certainly distinct passengers with matching attributes, not true duplicate entries)
+
+--- Missing Values (after cleaning) ---
+No missing values remain.
+
+Cleaned dataset saved as 'titanic_cleaned.csv'
+
+--- 4. Summary Statistics ---
+
+Numerical summary (describe):
+          survived      pclass         age       sibsp       parch        fare
+count  891.000000  891.000000  891.000000  891.000000  891.000000  891.000000
+mean     0.383838    2.308642   29.361582    0.523008    0.381594   32.204208
+std      0.486592    0.836071   13.019697    1.102743    0.806057   49.693429
+min      0.000000    1.000000    0.420000    0.000000    0.000000    0.000000
+25%      0.000000    2.000000   22.000000    0.000000    0.000000    7.910400
+50%      0.000000    3.000000   28.000000    0.000000    0.000000   14.454200
+75%      1.000000    3.000000   35.000000    1.000000    0.000000   31.000000
+max      1.000000    3.000000   80.000000    8.000000    6.000000  512.329200
+
+Overall survival rate: 38.38%
+
+Survival rate by sex:
+ sex
+female    74.203822
+male      18.890815
+Name: survived, dtype: float64
+
+Survival rate by passenger class:
+ pclass
+1    62.962963
+2    47.282609
+3    24.236253
+Name: survived, dtype: float64
+
+Average fare by passenger class:
+ pclass
+1    84.154687
+2    20.662183
+3    13.675550
+Name: fare, dtype: float64
+
+Average age by survival status:
+ survived
+0    30.028233
+1    28.291433
+Name: age, dtype: float64
+
+--- 5. Exploratory Data Analysis ---
+Saved chart: eda_overview.png
+Saved chart: correlation_heatmap.png
+
+--- 6. Key Findings ---
+
+1. Overall survival rate was 38.4%.
+2. Female passengers survived at a much higher rate
+   (74.2%) than
+   male passengers (18.9%).
+3. First-class passengers had the highest survival rate
+   (63.0%), while
+   third-class passengers had the lowest
+   (24.2%).
+4. Fare was positively correlated with survival, consistent with
+   wealthier passengers occupying higher classes and being closer to
+   lifeboats.
+5. Most passengers were between 20-40 years old, and the median age
+   (28.0) was used to fill missing age values without skewing
+   the distribution.
+
+======================================================================
+END OF PART C
+======================================================================
